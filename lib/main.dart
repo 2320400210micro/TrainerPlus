@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'features/guide/guide_screen.dart';
+import 'features/plan/plan_screen.dart';
+import 'features/profile/profile_screen.dart';
 
 void main() {
   runApp(const ProviderScope(child: TrainerPlusApp()));
@@ -36,10 +38,10 @@ class _HomeShellState extends State<HomeShell> {
 
   static const _pages = <Widget>[
     GuideScreen(),
-    _Placeholder('Plan', 'Kişisel antrenman planı ve takvim'),
+    PlanScreen(),
     _Placeholder('Koş', 'GPS takibi ve sesli koç'),
     _Placeholder('Sosyal', 'Challenge, günlük ve galeri'),
-    _Placeholder('Profil', 'Ölçümler, puan ve analizler'),
+    ProfileScreen(),
   ];
 
   @override
