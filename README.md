@@ -18,7 +18,7 @@ Daha önce düzenli koşmamış, karmaşık nabız/VO2 verileri yerine **basit b
 - Durum yönetimi: Riverpod
 - Yerel veri: Drift (SQLite) veya Isar
 - Backend (sosyal özellikler için): Firebase (Auth, Firestore, Storage)
-- Konum: geolocator, Sesli koç: flutter_tts, Bildirim: flutter_local_notifications
+- Konum: geolocator, Sesli koç: flutter_tts
 
 ## Önerilen Klasör Yapısı
 ```
@@ -74,3 +74,6 @@ Yol haritası için `ROADMAP.md` dosyasına bakın.
 ```
 
 Not: Şu an takip yalnızca uygulama açıkken çalışır. Ekran kapalıyken arka planda takip sonraki sürümde eklenecek.
+
+## Arkadaşlarla Challenge (Firebase)
+Sosyal sekmesi Firebase gerektirir. Kurulum adımları, veri modeli ve bilinen sınırlamalar için [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md) dosyasına, güvenlik kuralları için [`firestore.rules`](firestore.rules) dosyasına bakın. Firebase yapılandırılmadan uygulama yine çalışır.

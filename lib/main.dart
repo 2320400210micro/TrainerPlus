@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/firebase_bootstrap.dart';
 import 'features/guide/guide_screen.dart';
 import 'features/plan/plan_hub_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'features/run/run_screen.dart';
+import 'features/social/social_screen.dart';
 
-void main() {
-  runApp(const ProviderScope(child: TrainerPlusApp()));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final firebaseReady = await initFirebase();
+  runApp(
+    ProviderScope(
+      overrides: [firebaseReadyProvider.overrideWithValue(firebaseReady)],
+      child: const TrainerPlusApp(),
+    ),
+  );
 }
 
 class TrainerPlusApp extends StatelessWidget {
@@ -41,7 +50,7 @@ class _HomeShellState extends State<HomeShell> {
     GuideScreen(),
     PlanHubScreen(),
     RunScreen(),
-    _Placeholder('Sosyal', 'Challenge, günlük ve galeri'),
+    SocialScreen(),
     ProfileScreen(),
   ];
 
@@ -58,26 +67,6 @@ class _HomeShellState extends State<HomeShell> {
           NavigationDestination(icon: Icon(Icons.directions_run), label: 'Koş'),
           NavigationDestination(icon: Icon(Icons.groups), label: 'Sosyal'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profil'),
-        ],
-      ),
-    );
-  }
-}
-
-class _Placeholder extends StatelessWidget {
-  const _Placeholder(this.title, this.subtitle);
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(title, style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(subtitle),
         ],
       ),
     );

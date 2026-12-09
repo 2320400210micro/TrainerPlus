@@ -7,6 +7,7 @@ import '../history/run_record.dart';
 import '../profile/profile.dart';
 import '../score/run_score.dart';
 import '../score/score_service.dart';
+import '../social/social_service.dart';
 import 'run_controller.dart';
 import 'run_math.dart';
 
@@ -64,6 +65,13 @@ class _PostRunCardState extends ConsumerState<PostRunCard> {
       note: _note.text.trim(),
     );
     await ref.read(historyProvider.notifier).add(record);
+
+    // Challenge ilerlemesini arka planda güncelle (çevrimdışıysa sonra senkronlanır).
+    final social = ref.read(socialServiceProvider);
+    if (social != null) {
+      final all = await ref.read(historyProvider.future);
+      social.syncAllProgress(all).catchError((Object _) {});
+    }
     ref.read(runControllerProvider.notifier).reset();
 
     if (!mounted) return;
