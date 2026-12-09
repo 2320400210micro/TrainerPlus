@@ -50,7 +50,7 @@ jobs:
       # Bilgi amaçlı: hata olsa bile APK derlemesi devam eder, sonuçlar logda görünür.
       - name: Analiz
         continue-on-error: true
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Testler
         continue-on-error: true

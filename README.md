@@ -18,7 +18,7 @@ Daha önce düzenli koşmamış, karmaşık nabız/VO2 verileri yerine **basit b
 - Durum yönetimi: Riverpod
 - Yerel veri: Drift (SQLite) veya Isar
 - Backend (sosyal özellikler için): Firebase (Auth, Firestore, Storage)
-- Konum: geolocator, Sesli koç: flutter_tts, Bildirim: flutter_local_notifications
+- Konum: geolocator, Sesli koç: flutter_tts
 
 ## Önerilen Klasör Yapısı
 ```
