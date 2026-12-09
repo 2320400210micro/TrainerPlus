@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../history/history_screen.dart';
 import '../plan/plan_generator.dart';
+import '../routines/routines_screen.dart';
 import '../plan/plan_screen.dart';
 import 'post_run_card.dart';
 import 'run_controller.dart';
@@ -73,6 +74,13 @@ class _RunScreenState extends ConsumerState<RunScreen> {
             ),
         ],
         onChanged: (v) => setState(() => _selectedWorkout = v ?? -1),
+      ),
+      OutlinedButton.icon(
+        icon: const Icon(Icons.self_improvement),
+        label: const Text('Isınma / esneme programları'),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const RoutinesScreen()),
+        ),
       ),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,

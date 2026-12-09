@@ -1,0 +1,164 @@
+{
+  "routines": [
+    {
+      "id": "warmup",
+      "title": "Koşu öncesi ısınma",
+      "when": "Koşudan hemen önce",
+      "description": "Kasları ve eklemleri koşuya hazırlayan, yaklaşık 6 dakikalık dinamik ısınma.",
+      "exercises": [
+        {
+          "id": "brisk_walk",
+          "name": "Tempolu yürüyüş",
+          "durationSeconds": 120,
+          "perSide": false,
+          "targets": "Tüm vücut",
+          "instruction": "Normalden biraz hızlı yürü. Kollarını doğal şekilde salla, omuzlarını gevşek tut.",
+          "tips": ["Nefesin hızlanmaya başlamalı ama konuşabilmelisin."]
+        },
+        {
+          "id": "ankle_circles",
+          "name": "Ayak bileği çevirme",
+          "durationSeconds": 40,
+          "perSide": true,
+          "targets": "Ayak bileği",
+          "instruction": "Tek ayağın üzerinde dur (gerekirse bir yere tutun). Diğer ayağının ucunu yere değdirip bileğini yavaşça daireler çizerek çevir. Süre yarılanınca ayak değiştir.",
+          "tips": ["Yönü yarı sürede değiştirmeyi dene."]
+        },
+        {
+          "id": "leg_swings",
+          "name": "Bacak sallama",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Kalça, arka ve ön bacak",
+          "instruction": "Bir yere tutunarak dik dur. Bacağını ileri-geri kontrollü şekilde salla. Hareket alanını her tekrarda biraz artır. Süre yarılanınca bacak değiştir.",
+          "tips": ["Gövden dik kalsın.", "Sert tekmeler değil, akıcı sallamalar yap."]
+        },
+        {
+          "id": "hip_circles",
+          "name": "Kalça çevirme",
+          "durationSeconds": 40,
+          "perSide": true,
+          "targets": "Kalça eklemi",
+          "instruction": "Bir dizini kalça hizasına kadar kaldır ve dışa doğru geniş daireler çizerek çevir. Süre yarılanınca bacak değiştir.",
+          "tips": ["Dengende zorlanırsan duvara tutun."]
+        },
+        {
+          "id": "high_knees_walk",
+          "name": "Diz çekme yürüyüşü",
+          "durationSeconds": 30,
+          "perSide": false,
+          "targets": "Kalça fleksörleri, ön bacak",
+          "instruction": "Yürürken her adımda dizini göğsüne doğru kaldır. Kaldırdığın bacağın karşısındaki ayağın ucunda hafifçe yüksel.",
+          "tips": ["Tempoyu düşük tut; amaç ısınmak, yorulmak değil."]
+        },
+        {
+          "id": "butt_kicks",
+          "name": "Topuk vuruşu",
+          "durationSeconds": 30,
+          "perSide": false,
+          "targets": "Arka bacak",
+          "instruction": "Hafif tempoyla yürürken veya yavaşça koşarken topuklarını kalçana doğru çek.",
+          "tips": ["Dizlerin yere paralel kalsın, öne doğru gitmesin."]
+        },
+        {
+          "id": "arm_circles",
+          "name": "Kol çevirme",
+          "durationSeconds": 30,
+          "perSide": false,
+          "targets": "Omuz ve üst sırt",
+          "instruction": "Kollarını yanlara aç ve küçük daireler çizmeye başla, giderek büyüt. Yarı sürede yönü değiştir.",
+          "tips": ["Omuzlarını kulaklarına doğru kaldırma."]
+        }
+      ]
+    },
+    {
+      "id": "cooldown",
+      "title": "Koşu sonrası soğuma",
+      "when": "Koşudan hemen sonra",
+      "description": "Nabzı ve nefesi sakinleştiren kısa soğuma. Ardından esneme programına geçebilirsin.",
+      "exercises": [
+        {
+          "id": "slow_walk",
+          "name": "Yavaş yürüyüş",
+          "durationSeconds": 180,
+          "perSide": false,
+          "targets": "Tüm vücut",
+          "instruction": "Tempoyu giderek düşür ve rahat bir yürüyüşe geç. Ellerini belinde tutup göğsünü açabilirsin.",
+          "tips": ["Koşudan sonra birden durma; yürümek kan dolaşımının yavaşça normale dönmesine yardım eder."]
+        },
+        {
+          "id": "deep_breathing",
+          "name": "Derin nefes",
+          "durationSeconds": 30,
+          "perSide": false,
+          "targets": "Solunum",
+          "instruction": "Burnundan yavaşça nefes al, ağzından yavaşça ver. Omuzlarını gevşet.",
+          "tips": ["Gözlerini kapatıp sadece nefesine odaklanabilirsin."]
+        }
+      ]
+    },
+    {
+      "id": "stretching",
+      "title": "Koşu sonrası esneme",
+      "when": "Soğumadan sonra",
+      "description": "Koşuda en çok çalışan kasları nazikçe esneten, yaklaşık 6 dakikalık statik esneme.",
+      "exercises": [
+        {
+          "id": "calf_stretch",
+          "name": "Baldır esnetme",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Baldır",
+          "instruction": "Bir duvara yaslan. Bir ayağını geriye at, topuğu yerde kalsın ve arka bacağını düz tut. Ön dizini bükerek ağırlığı öne ver. Süre yarılanınca bacak değiştir.",
+          "tips": ["Baldırında hafif bir gerilme hissetmelisin."]
+        },
+        {
+          "id": "quad_stretch",
+          "name": "Ön bacak esnetme",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Ön bacak (kuadriseps)",
+          "instruction": "Bir yere tutunarak dik dur. Bir topuğunu kalçana doğru çek ve ayağını elinle tut. Dizlerini birbirine yakın tut. Süre yarılanınca bacak değiştir.",
+          "tips": ["Belini fazla kavisleme; karnını hafifçe sık."]
+        },
+        {
+          "id": "hamstring_stretch",
+          "name": "Arka bacak esnetme",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Arka bacak (hamstring)",
+          "instruction": "Bir topuğunu önüne koy, ayak ucun yukarı baksın. Diğer dizini hafifçe bükerek sırtını düz tutarak kalçandan öne eğil. Süre yarılanınca bacak değiştir.",
+          "tips": ["Sırtını yuvarlama, hareket kalçadan gelsin."]
+        },
+        {
+          "id": "hip_flexor_stretch",
+          "name": "Kalça önü esnetme",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Kalça fleksörleri",
+          "instruction": "Bir dizinin üzerine çök (altına bir havlu koyabilirsin), diğer ayağını önüne yerleştir. Kalçanı hafifçe öne doğru it ve gövdeni dik tut. Süre yarılanınca bacak değiştir.",
+          "tips": ["Gerilmeyi diz çöktüğün bacağın kalçasının önünde hissetmelisin."]
+        },
+        {
+          "id": "glute_stretch",
+          "name": "Kalça (4 şekli) esnetme",
+          "durationSeconds": 60,
+          "perSide": true,
+          "targets": "Kalça ve kalça dışı",
+          "instruction": "Sırtüstü yat, dizlerin bükülü olsun. Bir ayak bileğini diğer dizinin üzerine koy. Alttaki bacağını göğsüne doğru çekerek kalçanda gerilme hisset. Süre yarılanınca bacak değiştir.",
+          "tips": ["Boynunu ve omuzlarını gevşek tut."]
+        },
+        {
+          "id": "child_pose",
+          "name": "Çocuk pozu",
+          "durationSeconds": 30,
+          "perSide": false,
+          "targets": "Sırt ve kalça",
+          "instruction": "Dizlerinin üzerine otur, kollarını öne uzatarak gövdeni yere doğru bırak. Derin nefesler al.",
+          "tips": ["Dizlerin rahatsız oluyorsa pozu atla."]
+        }
+      ],
+      "note": "Esnerken zıplama. Hafif bir gerilme hissetmelisin; ağrı hissedersen bırak. Gerilmeyi tutarken nefesini tutma."
+    }
+  ]
+}
