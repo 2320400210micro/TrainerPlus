@@ -57,3 +57,20 @@ git push -u origin main
 ```
 
 Yol haritası için `ROADMAP.md` dosyasına bakın.
+
+## Koşu Takibi için Platform İzinleri
+`flutter create .` ile `android/` ve `ios/` klasörleri oluşturulduktan sonra konum izinlerini eklemeniz gerekir.
+
+**Android** – `android/app/src/main/AndroidManifest.xml` içinde `<manifest>` altına:
+```xml
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+```
+
+**iOS** – `ios/Runner/Info.plist` içine:
+```xml
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Koşu mesafeni ve temponu hesaplamak için konumunu kullanırız.</string>
+```
+
+Not: Şu an takip yalnızca uygulama açıkken çalışır. Ekran kapalıyken arka planda takip sonraki sürümde eklenecek.
