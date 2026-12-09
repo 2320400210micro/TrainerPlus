@@ -1,0 +1,168 @@
+{
+  "sections": [
+    {
+      "id": "what_is_running",
+      "title": "Koşu nedir?",
+      "icon": "directions_run",
+      "summary": "Koşu, en ulaşılabilir kardiyo egzersizlerinden biridir; özel bir ortam gerektirmez.",
+      "items": [
+        {
+          "title": "Yürümekten farkı",
+          "body": "Koşuda iki ayağın da yerden kesildiği bir uçuş evresi vardır. Bu yüzden yürümeden daha fazla yük biner; vücudun uyum sağlaması için zamana ihtiyacı vardır."
+        },
+        {
+          "title": "Yeni başlayanlar için altın kural",
+          "body": "Konuşabilecek kadar yavaş koş. Nefesin sana yetişmiyorsa tempo çok hızlıdır. İlk haftalarda amaç hız değil, düzenli alışkanlık oluşturmaktır."
+        },
+        {
+          "title": "Başlamadan önce",
+          "body": "Kronik bir rahatsızlığın, kalp-damar şikâyetin veya uzun süredir hareketsiz bir yaşamın varsa başlamadan önce doktoruna danış."
+        }
+      ]
+    },
+    {
+      "id": "distances",
+      "title": "Mesafeler",
+      "icon": "straighten",
+      "summary": "Yaygın yarış mesafelerine kısa bir bakış.",
+      "items": [
+        {
+          "title": "5 km",
+          "body": "Yeni başlayanlar için en popüler ilk hedef. Düzenli çalışmayla birkaç ayda ulaşılabilir."
+        },
+        {
+          "title": "10 km",
+          "body": "5 km'yi rahat koştuktan sonraki doğal sonraki adım. Dayanıklılık daha çok önem kazanır."
+        },
+        {
+          "title": "21,1 km (yarı maraton)",
+          "body": "Daha uzun bir hazırlık dönemi, düzenli uzun koşular ve toparlanma planı gerektirir."
+        },
+        {
+          "title": "42,2 km (maraton)",
+          "body": "Aylar süren yapılandırılmış bir hazırlık ister. İlk hedef olarak önerilmez; önce kısa mesafelerle temel oluştur."
+        }
+      ]
+    },
+    {
+      "id": "goal_setting",
+      "title": "Hedef belirleme",
+      "icon": "flag",
+      "summary": "Gerçekçi ve ölçülebilir hedefler motivasyonu korur.",
+      "items": [
+        {
+          "title": "Küçük başla",
+          "body": "İlk hedef \"haftada 3 gün, 20 dakika yürü-koş\" gibi somut olsun. Mesafe ve hız hedeflerini sonraya bırak."
+        },
+        {
+          "title": "Süreye göre ilerle",
+          "body": "Başlangıçta kilometre yerine dakika ile planla. Bu, tempo baskısını azaltır."
+        },
+        {
+          "title": "Kademeli artış",
+          "body": "Haftalık toplam süreyi yavaş artır ve aşırı yüklenme belirtilerinde (süregelen ağrı, aşırı yorgunluk) bir hafta geri çekil."
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "title": "Ekipman",
+      "icon": "checkroom",
+      "summary": "Neye ihtiyacın var, neyi sonraya bırakabilirsin?",
+      "groups": [
+        {
+          "name": "Zorunlu",
+          "items": [
+            {
+              "title": "Koşu ayakkabısı",
+              "body": "En önemli ekipman. Günlük ayakkabılar yerine koşu için tasarlanmış, ayağına uygun bir çift seç. Mümkünse akşam saatlerinde, koşu çorabıyla dene."
+            },
+            {
+              "title": "Nefes alan kıyafet",
+              "body": "Pamuk yerine ter tutmayan sentetik kumaşlar daha rahattır."
+            }
+          ]
+        },
+        {
+          "name": "Mevsime göre",
+          "items": [
+            {
+              "title": "Yaz",
+              "body": "Hafif, açık renkli kıyafet, şapka veya vizör, güneş koruyucu ve bol sıvı."
+            },
+            {
+              "title": "Kış",
+              "body": "Katmanlı giyin: ter yöneten ilk katman, ısı tutan orta katman, gerekirse rüzgârlık. Eldiven ve bere işini görür."
+            },
+            {
+              "title": "Karanlıkta",
+              "body": "Yansıtıcı detaylar veya ışık kullan; görünür olmak güvenlik için önemlidir."
+            }
+          ]
+        },
+        {
+          "name": "Keyfe bağlı",
+          "items": [
+            {
+              "title": "Koşu saati",
+              "body": "Süre ve mesafeyi takip etmek için faydalı ama başlangıç için şart değil; telefon da yeterlidir."
+            },
+            {
+              "title": "Kulaklık, bel çantası, kemer",
+              "body": "Konfor sağlar. Dış sesleri duyabilmek için açık kulaklık ya da düşük ses tercih et."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nutrition",
+      "title": "Temel beslenme ve enerji",
+      "icon": "restaurant",
+      "summary": "Koşuya yeni başlayanlar için genel ilkeler.",
+      "items": [
+        {
+          "title": "Enerji kaynakları",
+          "body": "Vücut kısa ve orta süreli koşularda ağırlıklı olarak karbonhidrat ve yağı birlikte kullanır. Karbonhidrat hızlı, yağ ise daha uzun süreli enerji sağlar."
+        },
+        {
+          "title": "Koşudan önce",
+          "body": "Ağır yemeklerden kaçın. Koşudan 1-3 saat önce hafif, kolay sindirilen bir şeyler yemek çoğu kişiye iyi gelir. Herkes farklı tepki verir, kendi düzenini dene."
+        },
+        {
+          "title": "Koşudan sonra",
+          "body": "Protein ve karbonhidrat içeren dengeli bir öğün toparlanmayı destekler."
+        },
+        {
+          "title": "Sıvı",
+          "body": "Gün boyu düzenli su iç. Kısa koşularda genellikle su yeterlidir."
+        },
+        {
+          "title": "Not",
+          "body": "Bu içerik genel bilgidir. Özel bir sağlık durumun veya diyet ihtiyacın varsa bir diyetisyene danış."
+        }
+      ]
+    },
+    {
+      "id": "warmup",
+      "title": "Isınma, esneme ve soğuma",
+      "icon": "self_improvement",
+      "summary": "Her koşunun başında ve sonunda kısa bir rutin.",
+      "items": [
+        {
+          "title": "Isınma (5-8 dk)",
+          "body": "Tempolu yürüyüşle başla, ardından dizleri yukarı çekme, kalça çevirme ve bacak sallama gibi dinamik hareketler yap."
+        },
+        {
+          "title": "Soğuma (5 dk)",
+          "body": "Koşunun sonunda yavaş yürüyüşle nabzı ve nefesi düşür."
+        },
+        {
+          "title": "Esneme",
+          "body": "Soğumadan sonra baldır, ön ve arka bacak ile kalça kaslarını nazikçe esnet. Esnerken ağrı hissetme; hafif gerginlik yeterlidir."
+        }
+      ],
+      "mediaNote": "Görsel ve video anlatımlar sonraki sürümde eklenecek."
+    }
+  ]
+}
