@@ -74,3 +74,6 @@ Yol haritası için `ROADMAP.md` dosyasına bakın.
 ```
 
 Not: Şu an takip yalnızca uygulama açıkken çalışır. Ekran kapalıyken arka planda takip sonraki sürümde eklenecek.
+
+## Arkadaşlarla Challenge (Firebase)
+Sosyal sekmesi Firebase gerektirir. Kurulum adımları, veri modeli ve bilinen sınırlamalar için [`docs/FIREBASE_SETUP.md`](docs/FIREBASE_SETUP.md) dosyasına, güvenlik kuralları için [`firestore.rules`](firestore.rules) dosyasına bakın. Firebase yapılandırılmadan uygulama yine çalışır.
