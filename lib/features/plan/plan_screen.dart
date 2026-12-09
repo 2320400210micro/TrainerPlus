@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../history/history_controller.dart';
 import '../profile/profile.dart';
 import 'plan_generator.dart';
 
@@ -14,6 +15,7 @@ class PlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final plan = ref.watch(planProvider);
+    final done = ref.watch(completedWorkoutsProvider);
     return plan.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) => Center(child: Text('Plan oluşturulamadı: $e')),
@@ -43,6 +45,9 @@ class PlanScreen extends ConsumerWidget {
                   children: [
                     for (final w in entry.value)
                       ListTile(
+                        leading: done.contains('${w.week}-${w.day}')
+                            ? const Icon(Icons.check_circle, color: Colors.green)
+                            : const Icon(Icons.radio_button_unchecked),
                         title: Text('${w.day}. antrenman · ${w.totalMinutes} dk'),
                         subtitle: Text(w.description),
                       ),
