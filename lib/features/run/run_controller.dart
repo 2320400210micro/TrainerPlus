@@ -15,6 +15,7 @@ class RunState {
     this.elapsedSeconds = 0,
     this.distanceMeters = 0,
     this.workout,
+    this.startedAt,
     this.lastCue,
     this.locationAvailable = true,
     this.message,
@@ -26,6 +27,7 @@ class RunState {
 
   /// null ise serbest koşu.
   final Workout? workout;
+  final DateTime? startedAt;
   final String? lastCue;
   final bool locationAvailable;
   final String? message;
@@ -46,6 +48,7 @@ class RunState {
         elapsedSeconds: elapsedSeconds ?? this.elapsedSeconds,
         distanceMeters: distanceMeters ?? this.distanceMeters,
         workout: clearWorkout ? null : (workout ?? this.workout),
+        startedAt: startedAt,
         lastCue: lastCue ?? this.lastCue,
         locationAvailable: locationAvailable ?? this.locationAvailable,
         message: clearMessage ? null : (message ?? this.message),
@@ -88,7 +91,11 @@ class RunController extends Notifier<RunState> {
     _cancelAll();
     _lastPosition = null;
     _schedule = workout == null ? CoachSchedule.freeRun() : CoachSchedule.forWorkout(workout);
-    state = RunState(status: RunStatus.running, workout: workout);
+    state = RunState(
+      status: RunStatus.running,
+      workout: workout,
+      startedAt: DateTime.now(),
+    );
 
     await _startLocation();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());

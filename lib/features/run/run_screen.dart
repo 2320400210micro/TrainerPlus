@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../history/history_screen.dart';
 import '../plan/plan_generator.dart';
 import '../plan/plan_screen.dart';
+import 'post_run_card.dart';
 import 'run_controller.dart';
 import 'run_math.dart';
 
@@ -28,13 +30,27 @@ class _RunScreenState extends ConsumerState<RunScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text('Koş', style: textTheme.headlineMedium),
+        Row(
+          children: [
+            Expanded(child: Text('Koş', style: textTheme.headlineMedium)),
+            TextButton.icon(
+              icon: const Icon(Icons.history),
+              label: const Text('Geçmiş'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const HistoryScreen()),
+              ),
+            ),
+          ],
+        ),
         const SizedBox(height: 16),
-        if (run.status == RunStatus.idle || run.status == RunStatus.finished)
-          ..._setup(plan, run, controller),
-        if (run.status != RunStatus.idle) ..._stats(context, run),
-        const SizedBox(height: 16),
-        _buttons(run, controller, plan),
+        if (run.status == RunStatus.finished)
+          PostRunCard(run: run)
+        else ...[
+          if (run.status == RunStatus.idle) ..._setup(plan, run, controller),
+          if (run.status != RunStatus.idle) ..._stats(context, run),
+          const SizedBox(height: 16),
+          _buttons(run, controller, plan),
+        ],
         if (run.message != null) ...[
           const SizedBox(height: 12),
           Text(run.message!, style: textTheme.bodySmall),
@@ -72,11 +88,6 @@ class _RunScreenState extends ConsumerState<RunScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(plan[_selectedWorkout].description),
-        ),
-      if (run.status == RunStatus.finished)
-        const Padding(
-          padding: EdgeInsets.only(bottom: 8),
-          child: Text('Koşu tamamlandı. Eline sağlık!'),
         ),
     ];
   }
