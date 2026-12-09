@@ -1,0 +1,66 @@
+name: Build APK
+
+# Android APK'sını GitHub'da derler. Çıktı: Actions → ilgili çalışma → Artifacts → TrainerPlus-apk
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, friends-challenge]
+
+jobs:
+  apk:
+    name: Release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # Repoda android/ klasörü yoksa şablondan üret; yalnızca android/ kopyalanır,
+      # böylece lib/ ve test/ dosyalarına dokunulmaz.
+      - name: Android klasörünü oluştur
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.trainerplus --project-name trainerplus "$RUNNER_TEMP/scaffold"
+            cp -r "$RUNNER_TEMP/scaffold/android" android
+          fi
+
+      - name: Android yapılandırmasını düzenle
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          if ! grep -q ACCESS_FINE_LOCATION "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <application|' "$MANIFEST"
+          fi
+          sed -i 's|android:label="[^"]*"|android:label="TrainerPlus"|' "$MANIFEST"
+          # Firebase paketleri en az minSdk 23 ister.
+          for f in android/app/build.gradle android/app/build.gradle.kts; do
+            [ -f "$f" ] && sed -i -E 's/minSdk(Version)?( =)? *flutter\.minSdkVersion/minSdk\1\2 23/' "$f" || true
+          done
+
+      - run: flutter pub get
+
+      # Bilgi amaçlı: hata olsa bile APK derlemesi devam eder, sonuçlar logda görünür.
+      - name: Analiz
+        continue-on-error: true
+        run: flutter analyze
+
+      - name: Testler
+        continue-on-error: true
+        run: flutter test
+
+      - name: APK derle
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrainerPlus-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
