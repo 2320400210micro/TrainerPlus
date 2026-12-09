@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../routines/routines_screen.dart';
 import 'guide_models.dart';
 
 final guideSectionsProvider = FutureProvider<List<GuideSection>>(
@@ -28,7 +29,7 @@ class GuideScreen extends ConsumerWidget {
       error: (e, _) => Center(child: Text('İçerik yüklenemedi: $e')),
       data: (list) => ListView.builder(
         padding: const EdgeInsets.all(16),
-        itemCount: list.length + 1,
+        itemCount: list.length + 2,
         itemBuilder: (context, i) {
           if (i == 0) {
             return Padding(
@@ -36,7 +37,21 @@ class GuideScreen extends ConsumerWidget {
               child: Text('Rehber', style: Theme.of(context).textTheme.headlineMedium),
             );
           }
-          final s = list[i - 1];
+          if (i == 1) {
+            return Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.play_circle_outline),
+                title: const Text('Isınma ve esneme programları'),
+                subtitle: const Text('Süreli, sesli yönlendirmeli adım adım programlar'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const RoutinesScreen()),
+                ),
+              ),
+            );
+          }
+          final s = list[i - 2];
           return Card(
             child: ListTile(
               leading: Icon(_icons[s.icon] ?? Icons.menu_book),
