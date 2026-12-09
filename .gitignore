@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+.packages
+.flutter-plugins*
+*.iml
+.idea/
+.DS_Store
+android/local.properties
+ios/Pods/
