@@ -114,6 +114,7 @@ class _CreateChallengeScreenState extends ConsumerState<CreateChallengeScreen> {
             ),
             const SizedBox(height: 8),
             DropdownButtonFormField<ChallengeType>(
+              isExpanded: true,
               initialValue: _type,
               decoration: const InputDecoration(labelText: 'Ölçüt'),
               items: [

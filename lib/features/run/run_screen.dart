@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../history/history_screen.dart';
 import '../plan/plan_generator.dart';
 import '../routines/routines_screen.dart';
 import '../plan/plan_screen.dart';
@@ -9,8 +8,16 @@ import 'post_run_card.dart';
 import 'run_controller.dart';
 import 'run_math.dart';
 
+/// Koşu ekranı. Ana ekrandan tam ekran açılır.
+///
+/// [autoStart] doğruysa ekran açılır açılmaz [workout] ile (null ise serbest
+/// koşu olarak) koşuyu başlatır. Koşu kaydedilince veya vazgeçilince ekran
+/// kendiliğinden kapanır.
 class RunScreen extends ConsumerStatefulWidget {
-  const RunScreen({super.key});
+  const RunScreen({super.key, this.workout, this.autoStart = false});
+
+  final Workout? workout;
+  final bool autoStart;
 
   @override
   ConsumerState<RunScreen> createState() => _RunScreenState();
@@ -19,7 +26,22 @@ class RunScreen extends ConsumerStatefulWidget {
 class _RunScreenState extends ConsumerState<RunScreen> {
   /// -1: serbest koşu, aksi halde plandaki antrenmanın sırası.
   int _selectedWorkout = 0;
-  bool _voice = true;
+  late bool _voice;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice = ref.read(runControllerProvider.notifier).voiceEnabled;
+    if (widget.autoStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final controller = ref.read(runControllerProvider.notifier);
+        if (ref.read(runControllerProvider).status == RunStatus.idle) {
+          controller.start(workout: widget.workout);
+        }
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,41 +50,45 @@ class _RunScreenState extends ConsumerState<RunScreen> {
     final controller = ref.read(runControllerProvider.notifier);
     final textTheme = Theme.of(context).textTheme;
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Row(
-          children: [
-            Expanded(child: Text('Koş', style: textTheme.headlineMedium)),
-            TextButton.icon(
-              icon: const Icon(Icons.history),
-              label: const Text('Geçmiş'),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const HistoryScreen()),
+    // Kaydedildikten veya vazgeçildikten sonra (bitti → boş) ekranı kapat.
+    ref.listen<RunState>(runControllerProvider, (previous, next) {
+      if (previous?.status == RunStatus.finished && next.status == RunStatus.idle) {
+        if (mounted) Navigator.of(context).maybePop();
+      }
+    });
+
+    final starting = widget.autoStart && run.status == RunStatus.idle;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Koşu')),
+      body: SafeArea(
+        child: starting
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  if (run.status == RunStatus.finished)
+                    PostRunCard(run: run)
+                  else ...[
+                    if (run.status == RunStatus.idle) ..._setup(plan, run, controller),
+                    if (run.status != RunStatus.idle) ..._stats(context, run),
+                    const SizedBox(height: 16),
+                    _buttons(run, controller, plan),
+                  ],
+                  if (run.message != null) ...[
+                    const SizedBox(height: 12),
+                    Text(run.message!, style: textTheme.bodySmall),
+                  ],
+                ],
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        if (run.status == RunStatus.finished)
-          PostRunCard(run: run)
-        else ...[
-          if (run.status == RunStatus.idle) ..._setup(plan, run, controller),
-          if (run.status != RunStatus.idle) ..._stats(context, run),
-          const SizedBox(height: 16),
-          _buttons(run, controller, plan),
-        ],
-        if (run.message != null) ...[
-          const SizedBox(height: 12),
-          Text(run.message!, style: textTheme.bodySmall),
-        ],
-      ],
+      ),
     );
   }
 
   List<Widget> _setup(List<Workout> plan, RunState run, RunController controller) {
     return [
       DropdownButtonFormField<int>(
+        isExpanded: true,
         initialValue: _selectedWorkout < plan.length ? _selectedWorkout : -1,
         decoration: const InputDecoration(labelText: 'Antrenman'),
         items: [

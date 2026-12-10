@@ -37,6 +37,7 @@ class _PostRunCardState extends ConsumerState<PostRunCard> {
     if (_saving) return;
     setState(() => _saving = true);
     final run = widget.run;
+    final controller = ref.read(runControllerProvider.notifier);
     final history = await ref.read(historyProvider.future);
     final profile = ref.read(profileProvider).valueOrNull;
     final now = DateTime.now();
@@ -72,9 +73,12 @@ class _PostRunCardState extends ConsumerState<PostRunCard> {
       final all = await ref.read(historyProvider.future);
       social.syncAllProgress(all).catchError((Object _) {});
     }
-    ref.read(runControllerProvider.notifier).reset();
 
-    if (!mounted) return;
+    // Puan penceresi kapanınca koşu durumu sıfırlanır; ekran bunu görünce kapanır.
+    if (!mounted) {
+      controller.reset();
+      return;
+    }
     await showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -96,6 +100,7 @@ class _PostRunCardState extends ConsumerState<PostRunCard> {
         ],
       ),
     );
+    controller.reset();
   }
 
   @override
