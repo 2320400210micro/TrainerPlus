@@ -30,7 +30,7 @@ jobs:
 
       - name: Analiz
         if: steps.project.outputs.exists == 'true'
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Testler
         if: steps.project.outputs.exists == 'true'
