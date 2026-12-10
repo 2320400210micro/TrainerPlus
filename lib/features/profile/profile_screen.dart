@@ -87,6 +87,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ]),
             const SizedBox(height: 16),
             DropdownButtonFormField<RunnerLevel>(
+              isExpanded: true,
               initialValue: _level,
               decoration: const InputDecoration(labelText: 'Seviyen'),
               items: [
@@ -97,6 +98,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             const SizedBox(height: 12),
             DropdownButtonFormField<RunnerGoal>(
+              isExpanded: true,
               initialValue: _goal,
               decoration: const InputDecoration(labelText: 'Hedefin'),
               items: [

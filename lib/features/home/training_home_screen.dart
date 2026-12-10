@@ -512,12 +512,16 @@ class _PlanCard extends StatelessWidget {
                     const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          'Planı gör',
-                          style: TextStyle(
-                            color: AppColors.accent,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: Text(
+                            'Planı gör',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: AppColors.accent,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         Icon(Icons.chevron_right, color: AppColors.accent),
@@ -613,20 +617,25 @@ class _HistoryRow extends StatelessWidget {
                     style: const TextStyle(fontSize: 15, color: AppColors.muted),
                   ),
                   const SizedBox(height: 2),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Text(
-                        formatKm(record.distanceMeters),
-                        style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(width: 4),
-                      const Text(
-                        'km',
-                        style: TextStyle(fontSize: 15, color: AppColors.muted),
-                      ),
-                    ],
+                  // Dar ekranda veya büyük yazı boyutunda taşmak yerine küçülür.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          formatKm(record.distanceMeters),
+                          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(width: 4),
+                        const Text(
+                          'km',
+                          style: TextStyle(fontSize: 15, color: AppColors.muted),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

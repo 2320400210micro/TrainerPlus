@@ -88,6 +88,7 @@ class _RunScreenState extends ConsumerState<RunScreen> {
   List<Widget> _setup(List<Workout> plan, RunState run, RunController controller) {
     return [
       DropdownButtonFormField<int>(
+        isExpanded: true,
         initialValue: _selectedWorkout < plan.length ? _selectedWorkout : -1,
         decoration: const InputDecoration(labelText: 'Antrenman'),
         items: [

@@ -31,6 +31,16 @@ void _usePhone(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+/// Ana ekran listesinde [finder] görünene kadar kaydırır.
+Future<void> _scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.dragUntilVisible(
+    finder,
+    find.byType(ListView).first,
+    const Offset(0, -300),
+  );
+  await tester.pumpAndSettle();
+}
+
 Future<void> _pumpApp(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -81,6 +91,7 @@ void main() {
       expect(find.text('Serbest Koşu'), findsOneWidget);
       expect(find.text('İlk antrenmanına hazır mısın?'), findsOneWidget);
       expect(find.text('Antrenman geçmişi'), findsOneWidget);
+      await _scrollTo(tester, find.textContaining('Henüz antrenman yok'));
       expect(find.textContaining('Henüz antrenman yok'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -96,14 +107,17 @@ void main() {
       await _pumpApp(tester);
 
       expect(find.text('12,31'), findsOneWidget); // toplam
-      expect(find.text('5,28'), findsOneWidget);
-      expect(find.text('7,03'), findsOneWidget);
-      expect(find.text('06.12.2026'), findsOneWidget);
-      expect(find.text('03.12.2026'), findsOneWidget);
-      expect(find.text('1. hafta · 2. antrenman'), findsOneWidget);
-      expect(find.textContaining('Henüz antrenman yok'), findsNothing);
-      // Birinci antrenman tamamlanmadığı için sıradaki antrenman gösterilir.
+      // Planın 1. haftası 2. antrenmanı yapıldığı için "ilk antrenman" başlığı yok.
       expect(find.text('İlk antrenmanına hazır mısın?'), findsNothing);
+      expect(find.text('Sıradaki antrenman'), findsOneWidget);
+
+      await _scrollTo(tester, find.text('5,28'));
+      expect(find.text('5,28'), findsOneWidget);
+      expect(find.text('7,03', skipOffstage: false), findsOneWidget);
+      expect(find.text('06.12.2026', skipOffstage: false), findsOneWidget);
+      expect(find.text('03.12.2026', skipOffstage: false), findsOneWidget);
+      expect(find.text('1. hafta · 2. antrenman', skipOffstage: false), findsOneWidget);
+      expect(find.textContaining('Henüz antrenman yok', skipOffstage: false), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
